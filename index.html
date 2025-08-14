@@ -7,11 +7,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
     <style>
      body {
-            background-color: #d3e6f8;
+            background-color: #feffcf;
             font-family: Itim, sans-serif;
         }
         h1 {
-            color: #780b0b;
+            color: #00810f;
             text-align: center;
         }
 
@@ -25,11 +25,11 @@
             /* กำหนดความกว้างของรูปภาพ */
             height: 200px;
             /* กำหนดความสูงของรูปภาพ */
-            border: 10px solid #c65f0a;
+            border: 10px solid #2557b3;
             /* เพิ่มขอบสีฟ้าทึบขนาด 5px */
             border-radius: 50%;
             /* ทำให้รูปภาพเป็นวงกลม */
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 8px 16px rgb(0, 0, 0);
             /* เพิ่มเงาให้รูปภาพ */
             display: block;
             /* จัดให้รูปภาพอยู่คนละบรรทัดกับข้อความ */
@@ -44,27 +44,25 @@
             /* รวมเส้นขอบของเซลล์ให้เป็นเส้นเดียว */
             margin: 20px auto;
             /* จัดให้อยู่กึ่งกลางหน้าเว็บ */
-            background-color: #bff3f5;
+            background-color: #cdffd0;
         }
         th, td {
-            border: 1px solid #555555;
+            border: 1px solid #000000;
             /* เพิ่มเส้นขอบเซลล์ */
             padding: 12px;
             /* เพิ่มระยะห่างภายในเซลล์ */
         }
         th {
-            background-color: #3498db;
+            background-color: #8f3636;
             /* สีพื้นหลังของหัวตาราง */
-            color: white;
+            color: rgb(255, 255, 255);
             /* สีตัวอักษรของหัวตาราง */
         }
         tr:nth-child(even) {
-            background-color: #a7d1d3;
+            background-color: #85b585;
             /* สลับสีพื้นหลังของแถว เพื่อให้อ่านง่ายขึ้น */
         }
     </style>
-</head>
-
 </head>
 <body>
     <h1>หน้าแนะนำตัวของฉัน</h1>
@@ -97,5 +95,27 @@
             </tr>
         </tbody>
     </table>
+    <div class="rbox">
+        <button onclick="start_random()">กดเพื่อสุ่มตัวเลข 6 หลัก</button>
+        <div id="num">------</div>
+    </div>
+    <script>
+        let n = 0;
+        let numElem = document.getElementById("num");
+
+        function start_random(){
+            if(n>0) return;
+            n = 50;
+            next_number();
+        }
+        function next_number(){
+            var r =  Math.round(Math.random()*999999)+"";
+            numElem.innerText = r.padStart(6,'0');
+            n--;
+            if(n>0){
+               setTimeout(next_number,150-n); 
+            }
+        }
+    </script>
 </body>
 </html>
